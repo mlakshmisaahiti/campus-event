@@ -1,0 +1,112 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Explore Workshops | Campus Connect{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="eyebrow">✦ Postgraduate Computer Science Department</div>
+
+    <h1>Where curiosity meets <span>innovation.</span></h1>
+
+    <p>
+        Discover technical workshops, research colloquia and expert-led
+        sessions. Learn something new. Meet brilliant minds. Build what matters.
+    </p>
+
+    <div class="hero-actions">
+        <a href="#workshops" class="btn btn-primary">Explore Sessions ↗</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'workshop_create' %}" class="btn btn-outline" style="color:white;border-color:white;">
+                Host a Workshop +
+            </a>
+        {% else %}
+            <a href="{% url 'signup' %}" class="btn btn-outline" style="color:white;border-color:white;">
+                Join the Community
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section" id="workshops">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow" style="color:#a64d36;">THE DEPARTMENT CALENDAR</div>
+            <h2>Upcoming sessions<span style="color:#ff795e;">.</span></h2>
+        </div>
+
+        <span>{{ page_obj.paginator.count }} sessions available</span>
+    </div>
+
+    <div class="workshop-grid">
+
+        {% for workshop in page_obj %}
+
+            <article class="workshop-card">
+
+                <span class="card-date">
+                    {{ workshop.session_date|date:"d M Y" }}
+                </span>
+
+                {% if workshop.session_date == today %}
+                    <span class="card-date">TODAY</span>
+                {% else %}
+                    <span class="card-date">UPCOMING</span>
+                {% endif %}
+
+                <h3>{{ workshop.title }}</h3>
+
+                <div class="card-info">
+                    <p>◈ Speaker: {{ workshop.speaker_name }}</p>
+                    <p>⌖ Venue: {{ workshop.venue }}</p>
+                    <p>◷ {{ workshop.start_time|time:"g:i A" }} – {{ workshop.end_time|time:"g:i A" }}</p>
+                    <p>♙ Capacity: {{ workshop.seat_limit }} seats</p>
+                </div>
+
+                <a href="{% url 'workshop_detail' workshop.pk %}" class="card-link">
+                    Explore session ↗
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <div class="workshop-card">
+                <h3>No upcoming workshops yet.</h3>
+                <p class="card-info">New sessions will appear here when published.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+                <a href="?page=1">First</a>
+                <a href="?page={{ page_obj.previous_page_number }}">← Previous</a>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <span class="current">{{ num }}</span>
+                {% else %}
+                    <a href="?page={{ num }}">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next →</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+            {% endif %}
+
+        </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

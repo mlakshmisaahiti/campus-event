@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | Campus Connect{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="eyebrow" style="color:#a64d36;">YOUR CAMPUS IDENTITY</div>
+
+    <h1>My Profile.</h1>
+
+    <p>Manage your account and profile photograph.</p>
+
+    <h3 style="margin-bottom:15px;">
+        {{ request.user.username }}
+    </h3>
+
+    {% if profile.profile_image %}
+        <img
+            src="{{ profile.profile_image.url }}"
+            alt="Profile photo"
+            style="width:120px;height:120px;object-fit:cover;border-radius:50%;margin-bottom:20px;"
+        >
+    {% else %}
+        <p>No profile photograph uploaded yet.</p>
+    {% endif %}
+
+    <p>Email: {{ request.user.email }}</p>
+
+    <hr style="border:0;border-top:1px solid #e8e8e1;margin:20px 0;">
+
+    <h3>Update Profile Photo</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Update Profile ↗
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

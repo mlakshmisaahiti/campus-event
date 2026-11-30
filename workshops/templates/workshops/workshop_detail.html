@@ -1,0 +1,65 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ workshop.title }} | Campus Connect{% endblock %}
+
+{% block content %}
+
+<section class="detail-panel">
+
+    <div class="eyebrow" style="color:#a64d36;">WORKSHOP DETAILS</div>
+
+    <span class="card-date">
+        {{ workshop.session_date|date:"d F Y" }}
+    </span>
+
+    <h1>{{ workshop.title }}</h1>
+
+    <p style="color:#78818c;margin:12px 0 25px;">
+        A departmental learning session featuring expert insights and practical knowledge.
+    </p>
+
+    <hr style="border:0;border-top:1px solid #e8e8e1;margin:20px 0;">
+
+    <h3>Session Information</h3>
+
+    <p><strong>Speaker:</strong> {{ workshop.speaker_name }}</p>
+
+    <p><strong>Date:</strong> {{ workshop.session_date|date:"d F Y" }}</p>
+
+    <p><strong>Time:</strong>
+        {{ workshop.start_time|time:"g:i A" }} –
+        {{ workshop.end_time|time:"g:i A" }}
+    </p>
+
+    <p><strong>Venue:</strong> {{ workshop.venue }}</p>
+
+    <p><strong>Seat Capacity:</strong> {{ workshop.seat_limit }}</p>
+
+    <hr style="border:0;border-top:1px solid #e8e8e1;margin:25px 0;">
+
+    <h3>About This Session</h3>
+
+    <p>{{ workshop.description|linebreaks }}</p>
+
+    <div class="hero-actions">
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'workshop_update' workshop.pk %}" class="btn btn-dark">
+                Edit Workshop
+            </a>
+
+            <a href="{% url 'workshop_delete' workshop.pk %}" class="btn btn-outline">
+                Delete Workshop
+            </a>
+        {% endif %}
+
+        <a href="{% url 'workshop_list' %}" class="btn btn-primary">
+            ← Back to Catalogue
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

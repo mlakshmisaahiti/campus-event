@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | Campus Connect{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="eyebrow" style="color:#a64d36;">WELCOME BACK</div>
+
+    <h1>Good to see you.</h1>
+
+    <p>Sign in to continue exploring the campus community.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Login ↗
+        </button>
+    </form>
+
+    <p style="margin-top:20px;">
+        New here?
+        <a href="{% url 'signup' %}" style="color:#a64d36;font-weight:700;">
+            Create an account
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ heading }} | Campus Connect{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="eyebrow" style="color:#a64d36;">CAMPUS CONNECT / WORKSHOPS</div>
+
+    <h1>{{ heading }}</h1>
+
+    <p>Bring an idea to life. Share knowledge with the department community.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Save Workshop ↗
+        </button>
+
+        <a href="{% url 'workshop_list' %}" class="btn btn-outline">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+{% endblock %}

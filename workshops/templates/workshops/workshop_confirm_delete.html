@@ -1,0 +1,34 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Workshop | Campus Connect{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="eyebrow" style="color:#ff795e;">CONFIRM ACTION</div>
+
+    <h1>Delete this session?</h1>
+
+    <p>
+        You are about to permanently delete
+        <strong>{{ workshop.title }}</strong>.
+        This action cannot be undone.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-dark">
+            Yes, Delete Workshop
+        </button>
+
+        <a href="{% url 'workshop_detail' workshop.pk %}" class="btn btn-outline">
+            Go Back
+        </a>
+    </form>
+
+</div>
+
+{% endblock %}

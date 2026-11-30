@@ -1,0 +1,58 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Campus Connect | Workshop Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'workshop_list' %}" class="brand">
+        <span class="brand-icon">C.</span>
+        CAMPUS<span class="brand-light">CONNECT</span>
+    </a>
+
+    <nav>
+        <a href="{% url 'workshop_list' %}">Explore</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'workshop_create' %}">Host a Workshop</a>
+            <a href="{% url 'profile' %}">My Profile</a>
+
+            <form action="{% url 'logout' %}" method="post" class="nav-form">
+                {% csrf_token %}
+                <button type="submit" class="nav-logout">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}" class="nav-cta">Join Us ↗</a>
+        {% endif %}
+    </nav>
+</header>
+
+{% if messages %}
+<section class="messages">
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+</section>
+{% endif %}
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    <div class="footer-brand">CAMPUS CONNECT<span>.</span></div>
+    <p>Ideas meet people. Knowledge moves forward.</p>
+    <p>Postgraduate Computer Science Department</p>
+    <small>© 2026 Campus Connect | All rights reserved.</small>
+</footer>
+
+</body>
+</html>

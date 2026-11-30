@@ -1,0 +1,419 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --navy: #101c2c;
+    --navy-light: #1c3045;
+    --lime: #d5f36a;
+    --coral: #ff795e;
+    --cream: #f7f6f0;
+    --white: #ffffff;
+    --muted: #78818c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    background: var(--navy);
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 18px;
+}
+
+.brand-icon {
+    background: var(--lime);
+    color: var(--navy);
+    padding: 8px;
+    border-radius: 8px;
+    margin-right: 9px;
+}
+
+.brand-light {
+    color: var(--lime);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a,
+.nav-logout {
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.navbar nav a:hover,
+.nav-logout:hover {
+    color: var(--lime);
+}
+
+.nav-cta {
+    background: var(--lime);
+    color: var(--navy) !important;
+    padding: 11px 18px;
+    border-radius: 6px;
+}
+
+.nav-form {
+    display: inline;
+}
+
+.nav-logout {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* HERO SECTION */
+
+.hero {
+    background: var(--navy);
+    color: white;
+    padding: 85px 8%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "IDEAS";
+    position: absolute;
+    right: -15px;
+    bottom: -55px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(100px, 19vw, 260px);
+    font-weight: 800;
+    color: rgba(255,255,255,0.035);
+}
+
+.eyebrow {
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(38px, 6vw, 76px);
+    line-height: 1.08;
+    max-width: 780px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--lime);
+}
+
+.hero p {
+    color: #c5cfda;
+    max-width: 530px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.hero-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: var(--lime);
+    color: var(--navy);
+}
+
+.btn-dark {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid #aab3bd;
+    color: var(--navy);
+    background: transparent;
+}
+
+/* CONTENT SECTIONS */
+
+.section {
+    padding: 55px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+}
+
+/* WORKSHOP CARDS */
+
+.workshop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.workshop-card {
+    background: white;
+    border: 1px solid #e8e8e1;
+    border-radius: 12px;
+    padding: 25px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.workshop-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(16,28,44,.09);
+}
+
+.card-date {
+    display: inline-block;
+    background: #edf5d7;
+    color: #526b17;
+    padding: 7px 11px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.workshop-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card-info {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 18px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #a64d36;
+}
+
+/* FORMS */
+
+.form-container {
+    max-width: 650px;
+    margin: 55px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(16,28,44,.06);
+}
+
+.form-container h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.form-container p {
+    color: var(--muted);
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+form p {
+    margin-bottom: 16px;
+}
+
+form input,
+form textarea,
+form select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #dce0e4;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+form label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+form ul.errorlist {
+    color: #c0392b;
+    font-size: 12px;
+    list-style: none;
+    margin-top: 5px;
+}
+
+/* ALERT MESSAGES */
+
+.messages {
+    padding: 12px 7%;
+}
+
+.message {
+    background: #e7f5cf;
+    color: #34510d;
+    padding: 13px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+/* PAGINATION */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.pagination a {
+    background: var(--navy);
+    color: white;
+    padding: 9px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.pagination .current {
+    background: var(--lime);
+    padding: 9px 15px;
+    border-radius: 5px;
+    font-weight: 800;
+}
+
+/* WORKSHOP DETAILS */
+
+.detail-panel {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    margin: 50px auto;
+    max-width: 850px;
+    line-height: 2;
+}
+
+.detail-panel h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 50px;
+}
+
+.footer-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.footer-brand span {
+    color: var(--lime);
+}
+
+footer p {
+    color: #aebbc8;
+    font-size: 13px;
+    margin: 7px;
+}
+
+footer small {
+    display: block;
+    margin-top: 20px;
+    color: #8291a1;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .navbar nav {
+        gap: 14px;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .section {
+        padding: 40px 6%;
+    }
+
+    .form-container {
+        margin: 30px 15px;
+        padding: 23px;
+    }
+}
