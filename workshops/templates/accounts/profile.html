@@ -1,48 +1,117 @@
 
 {% extends 'base.html' %}
 
-{% block title %}My Profile | Campus Connect{% endblock %}
+{% block title %}My Profile | CampusConnect{% endblock %}
 
 {% block content %}
 
-<div class="form-container">
+<section style="max-width:1000px;margin:65px auto;padding:0 25px;">
 
-    <div class="eyebrow" style="color:#a64d36;">YOUR CAMPUS IDENTITY</div>
+    <div class="eyebrow eyebrow-dark">
+        CAMPUSCONNECT / YOUR SPACE
+    </div>
 
-    <h1>My Profile.</h1>
+    <h1 style="font-family:'Space Grotesk';font-size:clamp(38px,6vw,65px);margin:18px 0;">
+        Your campus.<br>
+        <em style="color:#82973c;">Your identity.</em>
+    </h1>
 
-    <p>Manage your account and profile photograph.</p>
+    <p style="color:#78818c;max-width:500px;">
+        Keep your profile updated and make your space
+        in the CampusConnect community.
+    </p>
 
-    <h3 style="margin-bottom:15px;">
-        {{ request.user.username }}
-    </h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;margin-top:45px;">
 
-    {% if profile.profile_image %}
-        <img
-            src="{{ profile.profile_image.url }}"
-            alt="Profile photo"
-            style="width:120px;height:120px;object-fit:cover;border-radius:50%;margin-bottom:20px;"
-        >
-    {% else %}
-        <p>No profile photograph uploaded yet.</p>
-    {% endif %}
+        <!-- PROFILE CARD -->
 
-    <p>Email: {{ request.user.email }}</p>
+        <div style="background:#101c2c;color:#fff;padding:35px;border-radius:5px;">
 
-    <hr style="border:0;border-top:1px solid #e8e8e1;margin:20px 0;">
+            <span style="font-size:11px;letter-spacing:2px;color:#c6cfb3;">
+                MEMBER PROFILE
+            </span>
 
-    <h3>Update Profile Photo</h3>
+            <div style="margin:35px 0 25px;">
 
-    <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
+                {% if profile.profile_image %}
+                    <img
+                        src="{{ profile.profile_image.url }}"
+                        alt="Profile photograph"
+                        style="width:115px;height:115px;object-fit:cover;border-radius:50%;border:3px solid #82973c;"
+                    >
+                {% else %}
+                    <div style="width:115px;height:115px;border-radius:50%;background:#82973c;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-size:42px;color:#101c2c;">
+                        {{ request.user.username|first|upper }}
+                    </div>
+                {% endif %}
 
-        {{ form.as_p }}
+            </div>
 
-        <button type="submit" class="btn btn-primary">
-            Update Profile ↗
-        </button>
-    </form>
+            <h2 style="font-family:'Space Grotesk';font-size:26px;margin-bottom:8px;color:#fff;">
+                {{ request.user.username }}
+            </h2>
 
-</div>
+            <p style="font-size:13px;color:#c4ccd4;overflow-wrap:anywhere;">
+                {{ request.user.email|default:"Email not added" }}
+            </p>
+
+            <div style="border-top:1px solid #344252;margin-top:28px;padding-top:20px;">
+                <span style="font-size:10px;letter-spacing:2px;color:#c6cfb3;">
+                    CAMPUSCONNECT MEMBER
+                </span>
+            </div>
+
+        </div>
+
+        <!-- UPDATE PROFILE -->
+
+        <div style="background:#f5f4ed;padding:35px;border-radius:5px;">
+
+            <span class="eyebrow eyebrow-dark">
+                ACCOUNT SETTINGS
+            </span>
+
+            <h2 style="font-family:'Space Grotesk';font-size:27px;margin:20px 0 10px;">
+                Update your profile.
+            </h2>
+
+            <p style="font-size:13px;color:#78818c;margin-bottom:25px;">
+                Change your profile photograph and keep
+                your account looking fresh.
+            </p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-primary" style="margin-top:20px;">
+                    Save changes <span>↗</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div style="margin-top:35px;padding:25px 30px;border:1px solid #e5e5dc;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;">
+
+        <div>
+            <strong style="font-family:'Space Grotesk';">
+                Ready to explore?
+            </strong>
+            <p style="font-size:12px;color:#78818c;margin-top:5px;">
+                Head back and discover what's happening on campus.
+            </p>
+        </div>
+
+        <a href="{% url 'workshop_list' %}" class="btn btn-primary">
+            Explore sessions ↗
+        </a>
+
+    </div>
+
+</section>
 
 {% endblock %}

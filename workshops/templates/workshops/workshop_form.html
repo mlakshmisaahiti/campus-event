@@ -1,32 +1,74 @@
 
 {% extends 'base.html' %}
 
-{% block title %}{{ heading }} | Campus Connect{% endblock %}
+{% block title %}{{ heading }} | CampusConnect{% endblock %}
 
 {% block content %}
 
-<div class="form-container">
+<section style="background:#101c2c;padding:65px 8%;color:white;">
+    <div style="font-size:11px;letter-spacing:2px;color:#c6cfb3;">
+        CAMPUSCONNECT / WORKSHOP MANAGEMENT
+    </div>
 
-    <div class="eyebrow" style="color:#a64d36;">CAMPUS CONNECT / WORKSHOPS</div>
+    <h1 style="font-family:'Space Grotesk';font-size:clamp(38px,6vw,64px);margin:25px 0 12px;">
+        {{ heading }}
+    </h1>
 
-    <h1>{{ heading }}</h1>
+    <p style="color:#c4ccd4;font-size:15px;line-height:1.7;max-width:600px;">
+        Share an opportunity to learn, connect and explore something new.
+        Fill in the details below to manage your campus session.
+    </p>
+</section>
 
-    <p>Bring an idea to life. Share knowledge with the department community.</p>
 
-    <form method="POST">
-        {% csrf_token %}
+<section style="max-width:850px;margin:0 auto;padding:55px 7%;">
 
-        {{ form.as_p }}
+    <div style="background:#f5f4ed;padding:35px;border-radius:6px;">
 
-        <button type="submit" class="btn btn-primary">
-            Save Workshop ↗
-        </button>
+        <div style="font-size:11px;letter-spacing:2px;color:#82973c;margin-bottom:12px;">
+            SESSION INFORMATION
+        </div>
 
-        <a href="{% url 'workshop_list' %}" class="btn btn-outline">
-            Cancel
-        </a>
-    </form>
+        <h2 style="font-family:'Space Grotesk';font-size:28px;margin-bottom:10px;">
+            Workshop details
+        </h2>
 
-</div>
+        <p style="color:#657080;font-size:14px;line-height:1.7;margin-bottom:30px;">
+            Add accurate information so participants know what to expect.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div style="color:#a33;background:#fbe8e8;padding:12px;margin-bottom:20px;border-radius:4px;">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div style="color:#263448;">
+                {{ form.as_p }}
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;">
+
+                <button type="submit" class="btn btn-primary">
+                    Save Workshop ↗
+                </button>
+
+                <a href="{% url 'workshop_list' %}" class="btn btn-outline">
+                    Cancel
+                </a>
+
+            </div>
+        </form>
+
+    </div>
+
+    <p style="font-size:12px;color:#8a9099;margin-top:22px;line-height:1.7;">
+        Please review the date, timings, venue and seat capacity before saving.
+    </p>
+
+</section>
 
 {% endblock %}

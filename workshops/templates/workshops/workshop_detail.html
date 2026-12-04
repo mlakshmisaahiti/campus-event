@@ -1,62 +1,147 @@
 
 {% extends 'base.html' %}
 
-{% block title %}{{ workshop.title }} | Campus Connect{% endblock %}
+{% block title %}{{ workshop.title }} | CampusConnect{% endblock %}
 
 {% block content %}
 
-<section class="detail-panel">
+<section style="background:#101c2c;color:#fff;padding:75px 8%;">
 
-    <div class="eyebrow" style="color:#a64d36;">WORKSHOP DETAILS</div>
+    <div style="font-size:11px;letter-spacing:2px;color:#c6cfb3;">
+        CAMPUSCONNECT / WORKSHOP DETAILS
+    </div>
 
-    <span class="card-date">
-        {{ workshop.session_date|date:"d F Y" }}
-    </span>
+    <div style="margin-top:35px;max-width:850px;">
 
-    <h1>{{ workshop.title }}</h1>
+        <span style="display:inline-block;padding:8px 14px;border:1px solid #64734b;border-radius:30px;color:#c6cfb3;font-size:11px;letter-spacing:1px;">
+            DEPARTMENT SESSION
+        </span>
 
-    <p style="color:#78818c;margin:12px 0 25px;">
-        A departmental learning session featuring expert insights and practical knowledge.
-    </p>
+        <h1 style="font-family:'Space Grotesk';font-size:clamp(38px,6vw,72px);line-height:1.08;margin:25px 0;">
+            {{ workshop.title }}
+        </h1>
 
-    <hr style="border:0;border-top:1px solid #e8e8e1;margin:20px 0;">
+        <p style="font-size:16px;line-height:1.8;color:#c4ccd4;max-width:650px;">
+            A departmental learning session featuring expert insights,
+            new perspectives and practical knowledge.
+        </p>
 
-    <h3>Session Information</h3>
+        <div style="margin-top:35px;color:#c6cfb3;font-size:13px;">
+            <span>{{ workshop.session_date|date:"d F Y" }}</span>
+            <span style="padding:0 12px;">•</span>
+            <span>{{ workshop.start_time|time:"g:i A" }} – {{ workshop.end_time|time:"g:i A" }}</span>
+        </div>
 
-    <p><strong>Speaker:</strong> {{ workshop.speaker_name }}</p>
+    </div>
 
-    <p><strong>Date:</strong> {{ workshop.session_date|date:"d F Y" }}</p>
+</section>
 
-    <p><strong>Time:</strong>
-        {{ workshop.start_time|time:"g:i A" }} –
-        {{ workshop.end_time|time:"g:i A" }}
-    </p>
 
-    <p><strong>Venue:</strong> {{ workshop.venue }}</p>
+<section style="max-width:1100px;margin:0 auto;padding:65px 7%;">
 
-    <p><strong>Seat Capacity:</strong> {{ workshop.seat_limit }}</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
 
-    <hr style="border:0;border-top:1px solid #e8e8e1;margin:25px 0;">
+        <div style="background:#f5f4ed;padding:28px;border-radius:5px;">
+            <div style="font-size:11px;letter-spacing:2px;color:#82973c;">
+                YOUR SPEAKER
+            </div>
+            <h3 style="font-family:'Space Grotesk';font-size:23px;margin-top:15px;">
+                {{ workshop.speaker_name }}
+            </h3>
+        </div>
 
-    <h3>About This Session</h3>
+        <div style="background:#f5f4ed;padding:28px;border-radius:5px;">
+            <div style="font-size:11px;letter-spacing:2px;color:#82973c;">
+                DATE
+            </div>
+            <h3 style="font-family:'Space Grotesk';font-size:23px;margin-top:15px;">
+                {{ workshop.session_date|date:"d F Y" }}
+            </h3>
+        </div>
 
-    <p>{{ workshop.description|linebreaks }}</p>
+        <div style="background:#f5f4ed;padding:28px;border-radius:5px;">
+            <div style="font-size:11px;letter-spacing:2px;color:#82973c;">
+                TIME
+            </div>
+            <h3 style="font-family:'Space Grotesk';font-size:23px;margin-top:15px;">
+                {{ workshop.start_time|time:"g:i A" }} – {{ workshop.end_time|time:"g:i A" }}
+            </h3>
+        </div>
 
-    <div class="hero-actions">
+        <div style="background:#f5f4ed;padding:28px;border-radius:5px;">
+            <div style="font-size:11px;letter-spacing:2px;color:#82973c;">
+                VENUE
+            </div>
+            <h3 style="font-family:'Space Grotesk';font-size:23px;margin-top:15px;">
+                {{ workshop.venue }}
+            </h3>
+        </div>
 
-        {% if user.is_authenticated %}
-            <a href="{% url 'workshop_update' workshop.pk %}" class="btn btn-dark">
-                Edit Workshop
+        <div style="background:#f5f4ed;padding:28px;border-radius:5px;">
+            <div style="font-size:11px;letter-spacing:2px;color:#82973c;">
+                SEAT CAPACITY
+            </div>
+            <h3 style="font-family:'Space Grotesk';font-size:23px;margin-top:15px;">
+                {{ workshop.seat_limit }} seats
+            </h3>
+        </div>
+
+    </div>
+
+
+    <div style="margin-top:65px;max-width:800px;">
+
+        <div style="font-size:11px;letter-spacing:2px;color:#82973c;">
+            ABOUT THE SESSION
+        </div>
+
+        <h2 style="font-family:'Space Grotesk';font-size:36px;margin:15px 0 25px;">
+            A little more about this workshop.
+        </h2>
+
+        <div style="font-size:16px;line-height:1.9;color:#657080;">
+            {% if workshop.description %}
+                {{ workshop.description|linebreaks }}
+            {% else %}
+                <p>More information about this session will be available soon.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+
+    <div style="margin-top:60px;padding:30px;background:#101c2c;color:#fff;border-radius:5px;">
+
+        <div style="font-size:11px;letter-spacing:2px;color:#c6cfb3;">
+            CAMPUSCONNECT
+        </div>
+
+        <h2 style="font-family:'Space Grotesk';font-size:30px;margin:15px 0;">
+            Knowledge grows when it is shared.
+        </h2>
+
+        <p style="color:#c4ccd4;font-size:14px;line-height:1.7;">
+            Explore more departmental sessions and discover opportunities
+            to learn, participate and connect.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:25px;">
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'workshop_update' workshop.pk %}" class="btn btn-primary">
+                    Edit Workshop ↗
+                </a>
+
+                <a href="{% url 'workshop_delete' workshop.pk %}" class="btn btn-outline" style="color:#fff;border-color:#fff;">
+                    Delete Workshop
+                </a>
+            {% endif %}
+
+            <a href="{% url 'workshop_list' %}" class="btn btn-outline" style="color:#fff;border-color:#fff;">
+                ← Back to Catalogue
             </a>
 
-            <a href="{% url 'workshop_delete' workshop.pk %}" class="btn btn-outline">
-                Delete Workshop
-            </a>
-        {% endif %}
-
-        <a href="{% url 'workshop_list' %}" class="btn btn-primary">
-            ← Back to Catalogue
-        </a>
+        </div>
 
     </div>
 

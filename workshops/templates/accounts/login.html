@@ -1,35 +1,62 @@
 
 {% extends 'base.html' %}
 
-{% block title %}Login | Campus Connect{% endblock %}
+{% block title %}Login | CampusConnect{% endblock %}
 
 {% block content %}
 
-<div class="form-container">
+<section class="form-container">
 
-    <div class="eyebrow" style="color:#a64d36;">WELCOME BACK</div>
+    <div class="eyebrow">
+        CAMPUSCONNECT / MEMBER ACCESS
+    </div>
 
-    <h1>Good to see you.</h1>
+    <h1>Welcome <em style="color:#82973c;">back.</em></h1>
 
-    <p>Sign in to continue exploring the campus community.</p>
+    <p>
+        Your next idea, conversation or campus experience
+        is just a sign-in away.
+    </p>
+
+    <div style="background:#f5f4ed;padding:18px 20px;margin:25px 0;border-left:3px solid #82973c;">
+        <strong style="font-family:'Space Grotesk';font-size:14px;">
+            Good to have you here.
+        </strong>
+        <p style="font-size:12px;color:#78818c;margin-top:5px;">
+            Log in to explore sessions and stay connected
+            with your campus community.
+        </p>
+    </div>
 
     <form method="POST">
         {% csrf_token %}
 
+        {% if form.non_field_errors %}
+            <div style="background:#fff0e9;color:#b95635;padding:12px;margin-bottom:18px;font-size:12px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
         {{ form.as_p }}
 
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
         <button type="submit" class="btn btn-primary">
-            Login ↗
+            Sign in <span>↗</span>
         </button>
     </form>
 
-    <p style="margin-top:20px;">
-        New here?
-        <a href="{% url 'signup' %}" style="color:#a64d36;font-weight:700;">
-            Create an account
-        </a>
-    </p>
+    <div style="border-top:1px solid #e5e5dc;margin-top:28px;padding-top:22px;">
+        <p style="font-size:12px;margin-bottom:0;">
+            New to CampusConnect?
+            <a href="{% url 'signup' %}">
+                Create your account ↗
+            </a>
+        </p>
+    </div>
 
-</div>
+</section>
 
 {% endblock %}

@@ -1,35 +1,56 @@
 
 {% extends 'base.html' %}
 
-{% block title %}Join Campus Connect{% endblock %}
+{% block title %}Join CampusConnect{% endblock %}
 
 {% block content %}
 
-<div class="form-container">
+<section class="form-container">
 
-    <div class="eyebrow" style="color:#a64d36;">BECOME PART OF THE COMMUNITY</div>
+    <div class="eyebrow">
+        CAMPUSCONNECT / JOIN THE COMMUNITY
+    </div>
 
-    <h1>Create your account.</h1>
+    <h1>Find your <em style="color:#82973c;">people.</em></h1>
 
-    <p>Discover workshops, meet speakers and explore new ideas.</p>
+    <p>
+        Every great idea starts somewhere.
+        Make this your starting point.
+    </p>
 
-    <form method="POST" enctype="multipart/form-data">
+    <div style="background:#f5f4ed;padding:20px;margin:25px 0;border-left:3px solid #82973c;">
+        <strong style="font-family:'Space Grotesk';font-size:14px;">
+            A little space for a lot of possibilities.
+        </strong>
+        <p style="font-size:12px;color:#78818c;margin-top:6px;">
+            Discover workshops, connect with fellow students
+            and bring your own ideas to life.
+        </p>
+    </div>
+
+    <form method="POST">
         {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div style="background:#fff0e9;color:#b95635;padding:12px;margin-bottom:18px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
 
         {{ form.as_p }}
 
         <button type="submit" class="btn btn-primary">
-            Create Account ↗
+            Create my account <span>↗</span>
         </button>
     </form>
 
-    <p style="margin-top:20px;">
-        Already registered?
-        <a href="{% url 'login' %}" style="color:#a64d36;font-weight:700;">
-            Login here
-        </a>
-    </p>
+    <div style="border-top:1px solid #e5e5dc;margin-top:28px;padding-top:22px;">
+        <p style="font-size:12px;margin-bottom:0;">
+            Already a member?
+            <a href="{% url 'login' %}">Log in here ↗</a>
+        </p>
+    </div>
 
-</div>
+</section>
 
 {% endblock %}

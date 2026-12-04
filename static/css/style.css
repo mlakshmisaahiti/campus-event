@@ -6,9 +6,10 @@
     --navy-light: #1c3045;
     --lime: #d5f36a;
     --coral: #ff795e;
-    --cream: #f7f6f0;
+    --cream: #f5f4ed;
     --white: #ffffff;
     --muted: #78818c;
+    --border: #e5e6df;
 }
 
 * {
@@ -17,16 +18,29 @@
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'DM Sans', sans-serif;
     background: var(--cream);
     color: var(--navy);
     min-height: 100vh;
+    line-height: 1.6;
 }
 
 a {
     text-decoration: none;
     color: inherit;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* NAVIGATION */
@@ -46,7 +60,7 @@ a {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 800;
     letter-spacing: 1px;
-    font-size: 18px;
+    font-size: 20px;
 }
 
 .brand-icon {
@@ -73,6 +87,7 @@ a {
     color: white;
     font-size: 13px;
     font-weight: 600;
+    transition: color .2s;
 }
 
 .navbar nav a:hover,
@@ -98,12 +113,12 @@ a {
     font-family: inherit;
 }
 
-/* HERO SECTION */
+/* HERO */
 
 .hero {
     background: var(--navy);
     color: white;
-    padding: 85px 8%;
+    padding: 90px 8%;
     position: relative;
     overflow: hidden;
 }
@@ -116,7 +131,8 @@ a {
     font-family: 'Space Grotesk', sans-serif;
     font-size: clamp(100px, 19vw, 260px);
     font-weight: 800;
-    color: rgba(255,255,255,0.035);
+    color: rgba(255,255,255,.035);
+    pointer-events: none;
 }
 
 .eyebrow {
@@ -162,14 +178,24 @@ a {
     border-radius: 6px;
     font-weight: 700;
     font-size: 13px;
-    border: none;
+    border: 1px solid transparent;
     cursor: pointer;
     font-family: inherit;
+    transition: transform .2s, background .2s, box-shadow .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(16,28,44,.12);
 }
 
 .btn-primary {
     background: var(--lime);
     color: var(--navy);
+}
+
+.btn-primary:hover {
+    background: #c6e65c;
 }
 
 .btn-dark {
@@ -183,10 +209,10 @@ a {
     background: transparent;
 }
 
-/* CONTENT SECTIONS */
+/* CONTENT */
 
 .section {
-    padding: 55px 8%;
+    padding: 60px 8%;
 }
 
 .section-heading {
@@ -195,7 +221,7 @@ a {
     align-items: center;
     gap: 15px;
     flex-wrap: wrap;
-    margin-bottom: 28px;
+    margin-bottom: 30px;
 }
 
 .section-heading h2 {
@@ -213,15 +239,15 @@ a {
 
 .workshop-card {
     background: white;
-    border: 1px solid #e8e8e1;
+    border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 25px;
-    transition: transform .2s, box-shadow .2s;
+    padding: 27px;
+    transition: transform .25s, box-shadow .25s;
 }
 
 .workshop-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(16,28,44,.09);
+    box-shadow: 0 15px 35px rgba(16,28,44,.09);
 }
 
 .card-date {
@@ -238,6 +264,7 @@ a {
 .workshop-card h3 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 21px;
+    line-height: 1.35;
     margin-bottom: 12px;
 }
 
@@ -260,9 +287,9 @@ a {
 .form-container {
     max-width: 650px;
     margin: 55px auto;
-    padding: 35px;
+    padding: 38px;
     background: white;
-    border-radius: 14px;
+    border-radius: 12px;
     box-shadow: 0 10px 35px rgba(16,28,44,.06);
 }
 
@@ -279,18 +306,34 @@ a {
 }
 
 form p {
-    margin-bottom: 16px;
+    margin-bottom: 18px;
 }
 
 form input,
 form textarea,
 form select {
     width: 100%;
-    padding: 12px;
+    padding: 13px;
     margin-top: 7px;
     border: 1px solid #dce0e4;
     border-radius: 6px;
     font-family: inherit;
+    background: white;
+    color: var(--navy);
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    border-color: #82973c;
+    box-shadow: 0 0 0 3px rgba(130,151,60,.12);
+}
+
+form textarea {
+    min-height: 120px;
+    resize: vertical;
 }
 
 form label {
@@ -305,6 +348,13 @@ form ul.errorlist {
     margin-top: 5px;
 }
 
+.helptext {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
 /* ALERT MESSAGES */
 
 .messages {
@@ -314,9 +364,10 @@ form ul.errorlist {
 .message {
     background: #e7f5cf;
     color: #34510d;
-    padding: 13px;
+    padding: 13px 16px;
     border-radius: 6px;
     margin-bottom: 8px;
+    font-size: 13px;
 }
 
 /* PAGINATION */
@@ -367,7 +418,7 @@ footer {
     background: var(--navy);
     color: white;
     text-align: center;
-    padding: 40px 20px;
+    padding: 45px 20px;
     margin-top: 50px;
 }
 
@@ -393,11 +444,20 @@ footer small {
     color: #8291a1;
 }
 
-/* RESPONSIVE DESIGN */
+/* ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--lime);
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 650px) {
     .navbar {
         padding: 18px 5%;
+        align-items: flex-start;
     }
 
     .navbar nav {
@@ -415,5 +475,28 @@ footer small {
     .form-container {
         margin: 30px 15px;
         padding: 23px;
+    }
+
+    .detail-panel {
+        margin: 25px 15px;
+        padding: 23px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 400px) {
+    .navbar nav {
+        gap: 10px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .btn {
+        padding: 11px 16px;
     }
 }
