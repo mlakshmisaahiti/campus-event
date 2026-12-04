@@ -31,7 +31,17 @@ def signup_view(request):
 
 def login_view(request):
     if request.method == 'POST':
-        form = AuthenticationForm(request, data=request.POST)
+        identifier = request.POST.get('username', '').strip()
+        if '@' in identifier:
+            from django.contrib.auth.models import User
+            try:
+                identifier = User.objects.get(email__iexact=identifier).username
+            except (User.DoesNotExist, User.MultipleObjectsReturned):
+                pass
+        form = AuthenticationForm(request, data={
+            'username': identifier,
+            'password': request.POST.get('password', ''),
+        })
 
         if form.is_valid():
             user = form.get_user()

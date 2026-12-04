@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Workshop Catalogue | CampusConnect{% endblock %}
+{% block content %}
+<section class="page-hero"><div><span class="kicker">Department programme</span><h1>Explore Workshops</h1><p>Discover learning opportunities led by experts and innovators.</p></div></section>
+<section class="catalog-section">
+  <form class="filter-bar" method="get" data-workshop-filter>
+    <label class="search-field"><i data-lucide="search"></i><input type="search" name="q" value="{{ search }}" placeholder="Search title or speaker"></label>
+    <select name="category"><option value="">All categories</option>{% for value,label in categories %}<option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <select name="period"><option value="">All workshops</option><option value="upcoming" {% if selected_period == 'upcoming' %}selected{% endif %}>Upcoming</option><option value="past" {% if selected_period == 'past' %}selected{% endif %}>Past</option></select>
+    <select name="sort"><option value="date_asc" {% if selected_sort == 'date_asc' %}selected{% endif %}>Date: earliest</option><option value="date_desc" {% if selected_sort == 'date_desc' %}selected{% endif %}>Date: latest</option></select>
+    <button class="btn btn-primary" type="submit"><i data-lucide="sliders-horizontal"></i>Filter</button>
+  </form>
+  {% if page_obj.object_list %}
+  <div class="workshop-grid">{% for workshop in page_obj.object_list %}{% include 'workshops/_workshop_card.html' %}{% endfor %}</div>
+  {% else %}<div class="empty-state"><i data-lucide="search-x"></i><h3>No workshops found</h3><p>Try a different search or clear the filters.</p><a class="btn btn-secondary" href="{% url 'workshop_list' %}">Clear filters</a></div>{% endif %}
+  {% if page_obj.paginator.num_pages > 1 %}
+  <nav class="pagination" aria-label="Workshop pagination">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&q={{ search }}&category={{ selected_category }}&period={{ selected_period }}&sort={{ selected_sort }}">← Previous</a>{% endif %}
+    {% for number in page_obj.paginator.page_range %}<a class="{% if page_obj.number == number %}current{% endif %}" href="?page={{ number }}&q={{ search }}&category={{ selected_category }}&period={{ selected_period }}&sort={{ selected_sort }}">{{ number }}</a>{% endfor %}
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&q={{ search }}&category={{ selected_category }}&period={{ selected_period }}&sort={{ selected_sort }}">Next →</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

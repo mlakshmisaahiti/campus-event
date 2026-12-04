@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard | CampusConnect{% endblock %}
+{% block content %}
+<section class="dashboard-header"><div><span class="kicker">My workspace</span><h1>Welcome, {% if user.first_name %}{{ user.first_name }}{% else %}{{ user.username }}{% endif %}</h1></div>{% if user.userprofile.profile_image %}<img class="dashboard-avatar" src="{{ user.userprofile.profile_image.url }}" alt="{{ user.username }}">{% else %}<span class="dashboard-avatar avatar-fallback">{{ user.username|first|upper }}</span>{% endif %}</section>
+<section class="dashboard-content">
+  <div class="dashboard-stats"><article><i data-lucide="calendar-plus"></i><strong data-count="{{ created_count }}">0</strong><span>Workshops Created</span></article><article><i data-lucide="send"></i><strong data-count="{{ proposal_count }}">0</strong><span>Submitted Proposals</span></article><article><i data-lucide="ticket-check"></i><strong data-count="{{ registration_count }}">0</strong><span>Registered Workshops</span></article></div>
+  <div class="quick-actions"><a href="{% url 'workshop_create' %}"><i data-lucide="plus"></i><span>Create Workshop</span></a><a href="{% url 'workshop_list' %}"><i data-lucide="search"></i><span>Browse Workshops</span></a><a href="{% url 'proposal_create' %}"><i data-lucide="send"></i><span>Submit Proposal</span></a><a href="{% url 'profile' %}"><i data-lucide="user-cog"></i><span>Edit Profile</span></a></div>
+  <div class="dashboard-columns">
+    <section><div class="panel-heading"><h2>Recent Workshops</h2><a href="{% url 'workshop_list' %}">View all</a></div>{% for workshop in recent_workshops %}<article class="activity-row"><div><strong>{{ workshop.title }}</strong><span>{{ workshop.session_date|date:"d M Y" }} · {{ workshop.category }}</span></div><a href="{% url 'workshop_detail' workshop.pk %}"><i data-lucide="arrow-up-right"></i></a></article>{% empty %}<p class="muted">No workshops created yet.</p>{% endfor %}</section>
+    <section><div class="panel-heading"><h2>My Registrations</h2><a href="{% url 'proposal_list' %}">Proposals</a></div>{% for registration in registered_workshops %}<article class="activity-row"><div><strong>{{ registration.workshop.title }}</strong><span>{{ registration.workshop.session_date|date:"d M Y" }}</span></div><form method="post" action="{% url 'workshop_cancel_registration' registration.workshop.pk %}">{% csrf_token %}<button class="icon-button" title="Cancel registration"><i data-lucide="x"></i></button></form></article>{% empty %}<p class="muted">You have no upcoming registrations.</p>{% endfor %}</section>
+  </div>
+</section>
+{% endblock %}

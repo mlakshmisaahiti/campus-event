@@ -3,76 +3,61 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101c2c">
-    <title>{% block title %}CampusConnect | Ideas happen here{% endblock %}</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Campus Workshop & Speaker Portal{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="{% static 'js/main.js' %}" defer></script>
 </head>
 <body>
-
 <header class="navbar">
-    <a href="{% url 'workshop_list' %}" class="brand">
-        <span class="brand-icon">C<span>.</span></span>
-        <span>CAMPUS<span class="brand-light">CONNECT</span></span>
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark"><i data-lucide="graduation-cap"></i></span>
+        <span><strong>Campus</strong><em>Connect</em><small>Postgraduate Computer Science</small></span>
     </a>
-
-    <nav aria-label="Main navigation">
-        <a href="{% url 'workshop_list' %}" class="nav-link">Explore</a>
-
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <i data-lucide="menu"></i>
+    </button>
+    <nav class="nav-links" aria-label="Main navigation">
+        <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+        <a href="{% url 'workshop_list' %}" class="{% if 'workshop' in request.resolver_match.url_name %}active{% endif %}">Workshops</a>
+        <a href="{% if user.is_authenticated %}{% url 'proposal_create' %}{% else %}{% url 'login' %}?next={% url 'proposal_create' %}{% endif %}">Submit Proposal</a>
         {% if user.is_authenticated %}
-            <a href="{% url 'workshop_create' %}" class="nav-link">
-                Host a workshop <span class="nav-plus">+</span>
-            </a>
-            <a href="{% url 'profile' %}" class="nav-link">My profile</a>
-
-            <form action="{% url 'logout' %}" method="post" class="nav-form">
-                {% csrf_token %}
-                <button type="submit" class="nav-logout">Log out</button>
-            </form>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <div class="profile-menu">
+                <button type="button" class="profile-button">
+                    {% if user.userprofile.profile_image %}
+                        <img src="{{ user.userprofile.profile_image.url }}" alt="{{ user.username }}">
+                    {% else %}<span class="avatar-fallback">{{ user.username|first|upper }}</span>{% endif %}
+                    <span>{{ user.username }}</span><i data-lucide="chevron-down"></i>
+                </button>
+                <div class="profile-dropdown">
+                    <a href="{% url 'dashboard' %}"><i data-lucide="layout-dashboard"></i>My Dashboard</a>
+                    <a href="{% url 'profile' %}"><i data-lucide="user"></i>My Profile</a>
+                    <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+                        <button type="submit"><i data-lucide="log-out"></i>Logout</button>
+                    </form>
+                </div>
+            </div>
         {% else %}
-            <a href="{% url 'login' %}" class="nav-link">Log in</a>
-            <a href="{% url 'signup' %}" class="nav-cta">
-                Join the community <span>↗</span>
-            </a>
+            <a class="nav-login" href="{% url 'login' %}">Login</a>
+            <a class="nav-register" href="{% url 'signup' %}">Register</a>
         {% endif %}
     </nav>
 </header>
-
 {% if messages %}
-<section class="messages">
-    {% for message in messages %}
-        <div class="message">{{ message }}</div>
-    {% endfor %}
-</section>
+<div class="toast-region" aria-live="polite">
+    {% for message in messages %}<div class="toast toast-{{ message.tags }}">{{ message }}</div>{% endfor %}
+</div>
 {% endif %}
-
-<main>
-    {% block content %}{% endblock %}
-</main>
-
+<main>{% block content %}{% endblock %}</main>
 <footer class="site-footer">
-    <div class="footer-top">
-        <a href="{% url 'workshop_list' %}" class="footer-brand">
-            CAMPUS<span>CONNECT.</span>
-        </a>
-
-        <p>A space for curious minds, shared ideas and what comes next.</p>
-
-        <a href="{% url 'workshop_list' %}" class="footer-back">
-            Back to the top ↑
-        </a>
+    <div class="footer-grid">
+        <div><a class="footer-brand" href="{% url 'home' %}">Campus<strong>Connect</strong></a><p>A shared home for knowledge, ideas, and innovation.</p></div>
+        <div><h3>Explore</h3><a href="{% url 'workshop_list' %}">Workshops</a><a href="{% url 'proposal_create' %}">Submit Proposal</a></div>
+        <div><h3>Department</h3><p>Postgraduate Computer Science Department</p><p>Faculty of Technology</p></div>
     </div>
-
-    <div class="footer-bottom">
-        <span>Postgraduate Computer Science Department</span>
-        <small>© 2026 CampusConnect. All rights reserved.</small>
-    </div>
+    <div class="footer-bottom"><span>© 2026 CampusConnect</span><span>Learn · Connect · Innovate</span></div>
 </footer>
-
 </body>
 </html>

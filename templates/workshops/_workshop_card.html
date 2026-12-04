@@ -1,0 +1,9 @@
+<article class="workshop-card">
+  <div class="card-accent {{ workshop.category|slugify }}"></div>
+  <div class="card-top"><span class="category-badge">{{ workshop.category }}</span><span class="status-badge status-{{ workshop.status|lower }}">{{ workshop.status }}</span></div>
+  <h3>{{ workshop.title }}</h3>
+  <p class="speaker"><i data-lucide="mic-2"></i>{{ workshop.speaker_name }}</p>
+  <div class="card-meta"><span><i data-lucide="calendar"></i>{{ workshop.session_date|date:"d M Y" }}</span><span><i data-lucide="clock"></i>{{ workshop.start_time|time:"g:i A" }}</span></div>
+  <div class="card-meta"><span><i data-lucide="map-pin"></i>{{ workshop.venue }}</span><span><i data-lucide="users"></i>{{ workshop.available_seats }} seats left</span></div>
+  <a class="card-link" href="{% url 'workshop_detail' workshop.pk %}">View Details <i data-lucide="arrow-right"></i></a>
+</article>

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Home | CampusConnect{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span></span> Departmental Innovation Series</div>
+    <h1>Ideas Meet Innovation.<br><em>Knowledge Meets Opportunity.</em></h1>
+    <p>Discover expert-led technical workshops, explore groundbreaking research, and connect with the next generation of innovators at our department.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'workshop_list' %}">Explore Workshops <i data-lucide="arrow-up-right"></i></a>
+      <a class="btn btn-secondary" href="{% url 'proposal_create' %}">Submit a Proposal <i data-lucide="send"></i></a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="hero-badge"><i data-lucide="sparkles"></i><strong>Learn</strong><span>Beyond boundaries</span></div>
+  </div>
+</section>
+<section class="stats-section">
+  <article><div class="stat-icon blue"><i data-lucide="calendar-days"></i></div><strong data-count="{{ total_workshops }}">0</strong><span>Total Workshops</span></article>
+  <article><div class="stat-icon purple"><i data-lucide="clock-3"></i></div><strong data-count="{{ upcoming_count }}">0</strong><span>Upcoming Workshops</span></article>
+  <article><div class="stat-icon teal"><i data-lucide="users"></i></div><strong data-count="{{ participant_count }}">0</strong><span>Registered Participants</span></article>
+  <article><div class="stat-icon orange"><i data-lucide="mic-2"></i></div><strong data-count="{{ speaker_count }}">0</strong><span>Expert Speakers</span></article>
+</section>
+<section class="section">
+  <div class="section-heading"><div><span class="kicker">Explore by discipline</span><h2>Workshop Categories</h2></div><a href="{% url 'workshop_list' %}">View all <i data-lucide="arrow-right"></i></a></div>
+  <div class="category-grid">
+    <a href="{% url 'workshop_list' %}?category=Artificial+Intelligence" class="category-card ai"><i data-lucide="brain-circuit"></i><h3>Artificial Intelligence</h3><span>Explore category <b>↗</b></span></a>
+    <a href="{% url 'workshop_list' %}?category=Web+Development" class="category-card web"><i data-lucide="code-2"></i><h3>Web Development</h3><span>Explore category <b>↗</b></span></a>
+    <a href="{% url 'workshop_list' %}?category=Cybersecurity" class="category-card security"><i data-lucide="shield-check"></i><h3>Cybersecurity</h3><span>Explore category <b>↗</b></span></a>
+    <a href="{% url 'workshop_list' %}?category=Data+Science" class="category-card data"><i data-lucide="chart-no-axes-combined"></i><h3>Data Science</h3><span>Explore category <b>↗</b></span></a>
+    <a href="{% url 'workshop_list' %}?category=Cloud+Computing" class="category-card cloud"><i data-lucide="cloud"></i><h3>Cloud Computing</h3><span>Explore category <b>↗</b></span></a>
+    <a href="{% url 'workshop_list' %}?category=Research+%26+Innovation" class="category-card research"><i data-lucide="flask-conical"></i><h3>Research & Innovation</h3><span>Explore category <b>↗</b></span></a>
+  </div>
+</section>
+<section class="section workshops-section">
+  <div class="section-heading"><div><span class="kicker">Next on the calendar</span><h2>Featured Workshops</h2></div><a href="{% url 'workshop_list' %}">Browse catalogue <i data-lucide="arrow-right"></i></a></div>
+  {% if featured_workshops %}
+  <div class="workshop-grid">{% for workshop in featured_workshops %}{% include 'workshops/_workshop_card.html' %}{% endfor %}</div>
+  {% else %}<div class="empty-state"><i data-lucide="calendar-x"></i><h3>No workshops scheduled yet</h3><p>Be the first to share an idea with the department.</p>{% if user.is_authenticated %}<a class="btn btn-primary" href="{% url 'workshop_create' %}">Create Workshop</a>{% endif %}</div>{% endif %}
+</section>
+<section class="why-section">
+  <div><span class="kicker">Why participate?</span><h2>Build skills that move with you.</h2></div>
+  <div class="feature-list"><article><i data-lucide="presentation"></i><h3>Learn from experts</h3><p>Meet experienced researchers and industry professionals.</p></article><article><i data-lucide="network"></i><h3>Grow your network</h3><p>Connect with peers, mentors, and collaborators.</p></article><article><i data-lucide="badge-check"></i><h3>Turn knowledge into action</h3><p>Gain practical insights you can apply immediately.</p></article></div>
+</section>
+<section class="cta-section"><div><span class="kicker">Have an idea?</span><h2>Bring the next big conversation to campus.</h2></div><a class="btn btn-light" href="{% url 'proposal_create' %}">Submit a Proposal <i data-lucide="arrow-up-right"></i></a></section>
+{% endblock %}

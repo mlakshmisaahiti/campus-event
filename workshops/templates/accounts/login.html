@@ -28,7 +28,7 @@
         </p>
     </div>
 
-    <form method="POST">
+    <form method="POST" data-validate>
         {% csrf_token %}
 
         {% if form.non_field_errors %}

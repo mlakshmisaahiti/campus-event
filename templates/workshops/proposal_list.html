@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Workshop Proposals | CampusConnect{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div><span class="kicker">{% if user.is_staff %}Coordinator workspace{% else %}My submissions{% endif %}</span><h1>Workshop Proposals</h1></div></section>
+<section class="proposal-section">{% for proposal in proposals %}<article class="proposal-row"><div><span class="status-badge status-{{ proposal.status|lower }}">{{ proposal.status }}</span><h3>{{ proposal.proposed_title }}</h3><p>{{ proposal.proposed_speaker }} · {{ proposal.suggested_date|date:"d M Y" }} · {{ proposal.category }}</p></div>{% if user.is_staff %}<form method="post" action="{% url 'proposal_status' proposal.pk %}">{% csrf_token %}<select name="status" onchange="this.form.submit()"><option {% if proposal.status == 'Pending' %}selected{% endif %}>Pending</option><option {% if proposal.status == 'Approved' %}selected{% endif %}>Approved</option><option {% if proposal.status == 'Rejected' %}selected{% endif %}>Rejected</option></select></form>{% endif %}</article>{% empty %}<div class="empty-state"><i data-lucide="inbox"></i><h3>No proposals submitted</h3><a class="btn btn-primary" href="{% url 'proposal_create' %}">Submit a proposal</a></div>{% endfor %}</section>
+{% endblock %}

@@ -80,7 +80,7 @@
                 your account looking fresh.
             </p>
 
-            <form method="POST" enctype="multipart/form-data">
+            <form method="POST" enctype="multipart/form-data" data-validate>
                 {% csrf_token %}
 
                 {{ form.as_p }}
